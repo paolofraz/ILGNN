@@ -1,0 +1,61 @@
+exp_name: "test_HFFLG_MUTAG"  # Experiment name
+
+# Model configuration
+model:
+  name: "HFFL"  # Hierarchical Line Graph Neural Network
+  task: "graph_classification"
+  num_line_graphs: 3 # Number of line graph levels
+  # Other model params will come from search space
+
+# Training configuration
+training:
+  n_epochs: 3 # Number of epochs
+  patience: 50 # Early stopping patience
+  min_delta: 0.005 # Early stopping delta
+  num_repeats: 5 # Number of repeated training
+  num_folds: null # Number of folds for cross-validation
+  batch_size: 2
+
+# Data configuration
+data:
+  dataset: "MUTAG"
+  root: "~/storage/Dataset"
+  train_ratio: 0.8
+  val_ratio: 0.1
+  seed: 42
+
+# Logging configuration
+logging:
+  wandb:
+    project: "HFFL"
+    entity: "paolo-frazzetto"
+  log_dir: "../experiments/runs_HFFL"
+  save_checkpoint: False
+
+# Hyperparameter
+optimization:
+  n_trials: 2
+  direction: "minimize"
+  metric: "val_loss"
+  search_space:
+    learning_rate:
+      type: "categorical"
+      choices: [0.0001, 0.001, 0.01]
+    weight_decay:
+      type: "categorical"
+      choices: [0.0, 0.0001, 0.01]
+    num_layers: # Number of feedforward layers
+      type: "int"
+      low: 1
+      high: 8
+    hidden_dim:
+      type: "int"
+      low: 4
+      high: 64
+      step: 4
+    dropout:
+      type: "categorical"
+      choices: [0.0, 0.5]
+    use_batchnorm:
+      type: "categorical"
+      choices: [True, False]

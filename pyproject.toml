@@ -1,0 +1,33 @@
+[project]
+name = "HLGC"
+version = "0.1.0"
+description = "Heterogeneous Line Graph Convolutional Networks"
+authors = [
+    {name = "Paolo Frazzetto", email = "paolo.frazzetto@unipd.it"},
+    {name = "Luca Pasa", email = "luca.pasa@unipd.it"},
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11.0"
+
+dependencies = [
+    "jsonargparse>=4.34.0",
+    "optuna>=4.0.0",
+    "scikit-learn>=1.5.2",
+    "torch-geometric>=2.6.1",
+    "torch==2.4.1+cu118",
+    "tqdm>=4.67.0",
+]
+
+[tool.uv.sources]
+torch = [
+    {index = "pytorch-cu118"},
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118/"
+explicit = true
+
+[tool.setuptools]
+packages = ["hlgc"]

@@ -1,0 +1,59 @@
+exp_name: "test_HLGNN_MUTAG"  # Experiment name
+
+# Model configuration
+model:
+  name: "HLGNN"  # Hierarchical Line Graph Neural Network
+  task: "graph_classification"
+  num_line_graphs: 3  # Number of line graph levels
+  conv_layer: "GraphConv"
+  # Other model params will come from search space
+
+# Training configuration
+training:
+  n_epochs: 300 # Number of epochs
+  patience: 30 # Early stopping patience
+  min_delta: 0.005 # Early stopping delta
+  num_repeats: 5 # Number of repeated training
+  num_folds: null # Number of folds for cross-validation
+  batch_size: 32
+
+# Data configuration
+data:
+  dataset: "MUTAG"
+  root: "~/storage/Dataset"
+  train_ratio: 0.8
+  val_ratio: 0.1
+  seed: 42
+
+# Logging configuration
+logging:
+  wandb:
+    project: "HLGNN"
+    entity: "paolo-frazzetto"
+  log_dir: "../experiments/runs"
+  save_checkpoint: False
+
+# Hyperparameter
+optimization:
+  n_trials: 50
+  direction: "minimize"
+  metric: "val_loss"
+  search_space:
+    learning_rate:
+      type: "categorical"
+      choices: [0.0001, 0.001, 0.01, 0.1]
+    weight_decay:
+      type: "categorical"
+      choices: [0.0, 0.0001, 0.01]
+    num_layers: # Number of message-passing layers
+      type: "int"
+      low: 1
+      high: 5
+    hidden_dim:
+      type: "int"
+      low: 32
+      high: 256
+      step: 32
+    dropout:
+      type: "categorical"
+      choices: [0.0, 0.5]
